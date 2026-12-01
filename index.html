@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LUMA — новый уровень контроля в игре</title>
+  <meta name="description" content="LUMA — премиальная платформа и каталог приватного игрового софта: защита, обновления 24/7, запуск в один клик." />
+  <meta name="theme-color" content="#090A0F" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- ===== SVG sprite: LUMA butterfly ===== -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset=".55" stop-color="#E6EDFF" />
+        <stop offset="1" stop-color="#B8C4FF" />
+      </linearGradient>
+      <linearGradient id="wingGradLow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4F7FF" />
+        <stop offset="1" stop-color="#C9B8FF" />
+      </linearGradient>
+      <g id="wingHalf">
+        <path class="w-up" d="M2,-4 C10,-40 52,-86 98,-84 C124,-83 130,-58 116,-36 C102,-14 66,-2 30,2 C18,3 8,1 2,-4Z" fill="url(#wingGrad)" />
+        <path class="w-in" d="M12,-9 C24,-38 56,-70 91,-71 C108,-71 113,-56 104,-42 C93,-26 64,-14 36,-9 C26,-8 18,-7 12,-9Z" fill="rgba(9,10,15,.16)" />
+        <path class="w-low" d="M2,4 C22,6 60,14 74,40 C86,62 74,86 52,84 C34,82 22,62 14,42 C8,28 4,14 2,4Z" fill="url(#wingGradLow)" />
+        <path class="w-in" d="M11,13 C30,17 55,27 63,44 C70,59 63,72 50,70 C39,68 29,56 23,43 C18,32 14,22 11,13Z" fill="rgba(9,10,15,.14)" />
+        <g fill="none" stroke="rgba(9,10,15,.22)" stroke-width="1" stroke-linecap="round">
+          <path d="M5,-4 Q42,-32 96,-78" /><path d="M5,-2 Q52,-20 113,-42" /><path d="M5,0 Q38,-6 78,-14" />
+          <path d="M5,6 Q36,26 54,80" /><path d="M5,6 Q46,16 72,46" />
+        </g>
+      </g>
+      <symbol id="bfly" viewBox="-132 -100 264 200">
+        <use href="#wingHalf" />
+        <use href="#wingHalf" transform="scale(-1,1)" />
+        <ellipse cx="0" cy="4" rx="3.4" ry="30" fill="#fff" />
+        <circle cx="0" cy="-30" r="4.6" fill="#fff" />
+        <path d="M-1,-33 C-6,-52 -16,-66 -27,-74 M1,-33 C6,-52 16,-66 27,-74" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <circle cx="-27" cy="-74" r="2.4" fill="#fff" /><circle cx="27" cy="-74" r="2.4" fill="#fff" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2-4.6-4.4 6.3-.9z" fill="currentColor"/></symbol>
+      <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.5 3.6L2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.4-1.3-.4-1.9-1.8-1.6zM8.8 13.6l9.4-5.9c.5-.3.9-.1.5.2l-8 7.3-.3 3.3-1.6-4.9z" fill="currentColor"/></symbol>
+      <symbol id="i-ds" viewBox="0 0 24 24"><path d="M19.3 5.3A16.6 16.6 0 0015.2 4l-.5 1a15.3 15.3 0 00-5.4 0L8.8 4a16.6 16.6 0 00-4.1 1.3C2.1 9.2 1.4 13 1.8 16.7a16.7 16.7 0 005 2.6l1.1-1.7a10.8 10.8 0 01-1.7-.8l.4-.3a11.9 11.9 0 0010.8 0l.4.3c-.6.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 005-2.6c.5-4.3-.8-8-2.9-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z" fill="currentColor"/></symbol>
+      <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22.5 7.2a2.8 2.8 0 00-2-2C18.7 4.7 12 4.7 12 4.7s-6.7 0-8.5.5a2.8 2.8 0 00-2 2A29 29 0 001 12a29 29 0 00.5 4.8 2.8 2.8 0 002 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.8 2.8 0 002-2A29 29 0 0023 12a29 29 0 00-.5-4.8zM9.8 15V9l5.7 3z" fill="currentColor"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bg-fx" aria-hidden="true">
+    <div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-grid"></div><div class="bg-noise"></div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="LUMA">
+        <span class="logo__mark"><svg viewBox="0 0 264 200"><use href="#bfly"/></svg></span>
+        <span class="logo__text">LUMA</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#top" class="nav__link is-active" data-i18n="nav.home">Главная</a>
+        <a href="#catalog" class="nav__link" data-i18n="nav.catalog">Каталог игр</a>
+        <a href="#status" class="nav__link" data-i18n="nav.status">Статусы</a>
+        <a href="#faq" class="nav__link" data-i18n="nav.faq">FAQ</a>
+        <a href="#reviews" class="nav__link" data-i18n="nav.reviews">Отзывы</a>
+        <a href="#support" class="nav__link" data-i18n="nav.support">Поддержка</a>
+        <div class="nav__mobile-actions">
+          <a href="#" class="btn btn--ghost" data-i18n="btn.login">Войти</a>
+          <a href="#" class="btn btn--primary" data-i18n="btn.register">Регистрация</a>
+        </div>
+      </nav>
+      <div class="header__actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button class="lang__btn is-active" data-lang="ru">RU</button>
+          <button class="lang__btn" data-lang="en">EN</button>
+          <span class="lang__pill"></span>
+        </div>
+        <a href="#" class="btn btn--ghost btn--sm hide-sm" data-i18n="btn.login">Войти</a>
+        <a href="#" class="btn btn--primary btn--sm hide-sm" data-i18n="btn.register">Регистрация</a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="pill reveal"><span class="dot dot--green"></span><span data-i18n="hero.badge">Все продукты работают стабильно</span></div>
+          <h1 class="hero__title reveal" data-i18n-html="hero.title">LUMA — <span class="grad">новый уровень</span> контроля в игре</h1>
+          <p class="hero__sub reveal" data-i18n="hero.sub">Приватный софт с собственной архитектурой защиты, регулярными обновлениями под каждый патч и запуском в один клик через минималистичный лаунчер LUMA.</p>
+          <div class="hero__cta reveal">
+            <a href="#catalog" class="btn btn--primary btn--lg btn--glow"><span data-i18n="hero.cta1">Перейти в каталог</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a href="#status" class="btn btn--ghost btn--lg"><span class="dot dot--green"></span><span data-i18n="hero.cta2">Статусы продуктов</span></a>
+          </div>
+          <div class="hero__trust reveal">
+            <div class="avatars"><i style="--h:210">K</i><i style="--h:260">A</i><i style="--h:180">M</i><i style="--h:290">D</i></div>
+            <div>
+              <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><b>4.9</b></div>
+              <span class="muted" data-i18n="hero.trust">15 000+ игроков уже с LUMA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="stage" id="stage">
+            <div class="stage__aura"></div>
+            <div class="stage__ring r1"></div><div class="stage__ring r2"></div><div class="stage__ring r3"><i></i><i></i><i></i></div>
+            <canvas class="stage__particles" id="particles"></canvas>
+            <div class="stage__beam"></div>
+            <div class="stage__floor"></div>
+            <svg class="butterfly" viewBox="-132 -100 264 200" aria-label="LUMA butterfly">
+              <g class="bf-float">
+                <g class="wing wing--r"><use href="#wingHalf"/></g>
+                <g transform="scale(-1,1)"><g class="wing wing--l"><use href="#wingHalf"/></g></g>
+                <ellipse cx="0" cy="4" rx="3.4" ry="30" fill="#fff"/>
+                <circle cx="0" cy="-30" r="4.6" fill="#fff"/>
+                <path class="antenna" d="M-1,-33 C-6,-52 -16,-66 -27,-74 M1,-33 C6,-52 16,-66 27,-74" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <circle cx="-27" cy="-74" r="2.4" fill="#fff"/><circle cx="27" cy="-74" r="2.4" fill="#fff"/>
+              </g>
+            </svg>
+            <div class="chip chip--tl"><span class="dot dot--green"></span><span data-i18n="chip.safe">Undetected</span></div>
+            <div class="chip chip--tr"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="chip.updated">Обновлено 3 мин назад</span></div>
+
+            <div class="launcher glass">
+              <div class="launcher__bar"><i></i><i></i><i></i><span>LUMA Launcher</span><em>v2.4.1</em></div>
+              <div class="launcher__body">
+                <div class="launcher__product">
+                  <div class="launcher__icon">CS2</div>
+                  <div><b>LUMA Vision</b><small><span class="dot dot--green"></span><span data-i18n="launcher.ready">Готов к запуску</span></small></div>
+                </div>
+                <div class="launcher__progress"><span></span></div>
+                <div class="launcher__row"><small class="muted" data-i18n="launcher.sub">Подписка: 29 дней</small><button class="btn btn--primary btn--xs" data-i18n="launcher.launch">Запустить</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container metrics">
+        <div class="metric glass reveal"><div class="metric__ic">◎</div><div><b data-count="99.9" data-suffix="%">99.9%</b><span data-i18n="m1">Uptime за 90 дней</span></div></div>
+        <div class="metric glass reveal"><div class="metric__ic">↻</div><div><b>24/7</b><span data-i18n="m2">Обновления под каждый патч</span></div></div>
+        <div class="metric glass reveal"><div class="metric__ic">◈</div><div><b data-count="15000" data-suffix="+">15 000+</b><span data-i18n="m3">Активных пользователей</span></div></div>
+        <div class="metric glass reveal"><div class="metric__ic">⚡</div><div><b data-i18n="m4v">&lt; 60 сек</b><span data-i18n="m4">Мгновенная выдача ключа</span></div></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Counter-Strike 2</span><i>✦</i><span>Rust</span><i>✦</i><span>Valorant</span><i>✦</i><span>Escape from Tarkov</span><i>✦</i><span>Apex Legends</span><i>✦</i><span>Fortnite</span><i>✦</i><span>Rob Run</span><i>✦</i><span>DayZ</span><i>✦</i><span>PUBG</span><i>✦</i>
+          <span>Counter-Strike 2</span><i>✦</i><span>Rust</span><i>✦</i><span>Valorant</span><i>✦</i><span>Escape from Tarkov</span><i>✦</i><span>Apex Legends</span><i>✦</i><span>Fortnite</span><i>✦</i><span>Rob Run</span><i>✦</i><span>DayZ</span><i>✦</i><span>PUBG</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATALOG ===== -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="cat.eyebrow">Каталог</span>
+            <h2 class="section__title" data-i18n-html="cat.title">Популярные игры и <span class="grad">продукты</span></h2>
+            <p class="section__sub" data-i18n="cat.sub">Выберите игру — статус каждого продукта обновляется в реальном времени.</p>
+          </div>
+          <label class="search glass">
+            <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Поиск по продуктам" data-i18n-ph="cat.search" />
+          </label>
+        </div>
+        <div class="filters reveal" id="filters" role="tablist"></div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden data-i18n="cat.empty">Ничего не найдено — попробуйте другой запрос.</div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES (BENTO) ===== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <span class="eyebrow" data-i18n="feat.eyebrow">Почему LUMA</span>
+          <h2 class="section__title" data-i18n-html="feat.title">Пять причин <span class="grad">остаться надолго</span></h2>
+          <p class="section__sub" data-i18n="feat.sub">То, что чувствуешь с первого запуска — без лишних обещаний.</p>
+        </div>
+        <div class="bento">
+          <article class="bento__card b1 glass reveal">
+            <div class="bento__visual v-shield">
+              <div class="shield-rings"><i></i><i></i><i></i></div>
+              <svg class="shield-bfly" viewBox="0 0 264 200"><use href="#bfly"/></svg>
+            </div>
+            <div class="bento__text">
+              <span class="tag-num">01</span>
+              <h3 data-i18n="f1.t">Скрытность и защита</h3>
+              <p data-i18n="f1.d">Собственная архитектура, обфускация и уникальная сборка под каждого пользователя. Безопасность — главный приоритет.</p>
+            </div>
+          </article>
+          <article class="bento__card b2 glass reveal">
+            <div class="bento__visual v-updates">
+              <div class="upd"><span class="dot dot--green"></span><b>v2.4.1</b><small data-i18n="f2.v1">патч игры · 3 мин</small></div>
+              <div class="upd"><span class="dot dot--blue"></span><b>v2.4.0</b><small data-i18n="f2.v2">оптимизация · 2 дня</small></div>
+              <div class="upd"><span class="dot dot--violet"></span><b>v2.3.9</b><small data-i18n="f2.v3">новые функции · 5 дней</small></div>
+            </div>
+            <div class="bento__text">
+              <span class="tag-num">02</span>
+              <h3 data-i18n="f2.t">Мгновенные обновления</h3>
+              <p data-i18n="f2.d">Адаптация под каждый патч — автообновление без лишних действий.</p>
+            </div>
+          </article>
+          <article class="bento__card b3 glass reveal">
+            <div class="bento__visual v-launch">
+              <button class="launch-btn"><span data-i18n="launcher.launch">Запустить</span></button>
+              <div class="cursor"></div>
+            </div>
+            <div class="bento__text">
+              <span class="tag-num">03</span>
+              <h3 data-i18n="f3.t">Минималистичный лаунчер</h3>
+              <p data-i18n="f3.d">Запуск в один клик без сложной настройки.</p>
+            </div>
+          </article>
+          <article class="bento__card b4 glass reveal">
+            <div class="bento__visual v-chat">
+              <div class="msg msg--in" data-i18n="f4.m1">Привет! Не запускается после патча</div>
+              <div class="msg msg--out" data-i18n="f4.m2">Уже обновили — перезапустите лаунчер ✦</div>
+              <div class="typing"><i></i><i></i><i></i></div>
+            </div>
+            <div class="bento__text">
+              <span class="tag-num">04</span>
+              <h3 data-i18n="f4.t">Поддержка 24/7</h3>
+              <p data-i18n="f4.d">Быстрая помощь в Telegram и Discord — живые люди, а не боты.</p>
+            </div>
+          </article>
+          <article class="bento__card b5 glass reveal">
+            <div class="bento__visual v-uptime">
+              <div class="uptime__head"><b>99.98%</b><small class="muted">90d</small></div>
+              <div class="uptime__bars" id="uptimeBars"></div>
+            </div>
+            <div class="bento__text">
+              <span class="tag-num">05</span>
+              <h3 data-i18n="f5.t">Прозрачный статус</h3>
+              <p data-i18n="f5.d">Мониторинг работоспособности каждого продукта в реальном времени.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATUS ===== -->
+    <section class="section" id="status">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="st.eyebrow">Мониторинг</span>
+            <h2 class="section__title" data-i18n-html="st.title">Статусы <span class="grad">продуктов</span></h2>
+            <p class="section__sub" data-i18n="st.sub">Данные обновляются автоматически. Если продукт на обновлении — подписка замораживается.</p>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot--green"></i><span data-i18n="status.safe">Безопасен</span></span>
+            <span><i class="dot dot--yellow"></i><span data-i18n="status.updating">На обновлении</span></span>
+          </div>
+        </div>
+        <div class="status-table glass reveal" id="statusTable"></div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <span class="eyebrow" data-i18n="how.eyebrow">3 простых шага</span>
+          <h2 class="section__title" data-i18n-html="how.title">Как это <span class="grad">работает</span></h2>
+        </div>
+        <div class="steps">
+          <div class="steps__line"><span></span></div>
+          <div class="step glass reveal"><span class="step__num">01</span><h3 data-i18n="s1.t">Выберите продукт</h3><p data-i18n="s1.d">Найдите свою игру в каталоге и выберите срок лицензии — от 1 дня.</p></div>
+          <div class="step glass reveal"><span class="step__num">02</span><h3 data-i18n="s2.t">Оплатите и получите ключ</h3><p data-i18n="s2.d">Карты РФ, СБП или USDT. Ключ приходит мгновенно в личный кабинет.</p></div>
+          <div class="step glass reveal"><span class="step__num">03</span><h3 data-i18n="s3.t">Запустите лаунчер LUMA</h3><p data-i18n="s3.d">Активируйте ключ и нажмите «Запустить» — всё остальное LUMA сделает сама.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="rev.eyebrow">Отзывы</span>
+            <h2 class="section__title" data-i18n-html="rev.title">Нам доверяют <span class="grad">игроки</span></h2>
+            <p class="section__sub" data-i18n="rev.sub">Реальные отзывы покупателей после подтверждённой покупки.</p>
+          </div>
+          <div class="rating-box glass">
+            <b>4.9</b>
+            <div><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><small class="muted" data-i18n="rev.count">2 840 отзывов</small></div>
+          </div>
+        </div>
+        <div class="reviews" id="reviewsList"></div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section__title" data-i18n-html="faq.title">Частые <span class="grad">вопросы</span></h2>
+          <p class="section__sub" data-i18n="faq.sub">Не нашли ответ? Напишите нам — отвечаем в среднем за 3 минуты.</p>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ===== SUPPORT CTA ===== -->
+    <section class="section section--tight" id="support">
+      <div class="container">
+        <div class="cta glass reveal">
+          <svg class="cta__bfly" viewBox="0 0 264 200"><use href="#bfly"/></svg>
+          <div>
+            <h2 data-i18n="sup.title">Нужна помощь? Мы на связи 24/7</h2>
+            <p class="muted" data-i18n="sup.sub">Telegram и Discord — живая поддержка, ответы на вопросы и новости обновлений.</p>
+          </div>
+          <div class="cta__btns">
+            <a href="#" class="btn btn--primary btn--lg btn--glow"><svg class="ic"><use href="#i-tg"/></svg>Telegram</a>
+            <a href="#" class="btn btn--ghost btn--lg"><svg class="ic"><use href="#i-ds"/></svg>Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="logo"><span class="logo__mark"><svg viewBox="0 0 264 200"><use href="#bfly"/></svg></span><span class="logo__text">LUMA</span></a>
+        <p class="muted" data-i18n="foot.slogan">Свет, который видишь только ты. Премиальный игровой софт с заботой о каждой детали.</p>
+        <div class="socials">
+          <a href="#" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+          <a href="#" aria-label="Discord"><svg><use href="#i-ds"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="foot.catalog">Каталог</h4>
+        <a href="#catalog">Counter-Strike 2</a><a href="#catalog">Rust</a><a href="#catalog">Escape from Tarkov</a><a href="#catalog">Rob Run</a>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="foot.info">Информация</h4>
+        <a href="#" data-i18n="foot.offer">Оферта</a><a href="#" data-i18n="foot.privacy">Политика конфиденциальности</a><a href="#" data-i18n="foot.guarantee">Гарантии</a><a href="#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h4 data-i18n="foot.social">Соцсети</h4>
+        <a href="#">Telegram</a><a href="#">Discord</a><a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <div class="pay">
+        <span class="muted" data-i18n="foot.pay">Способы оплаты:</span>
+        <span class="pay__item"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="foot.cards">Карты РФ</span></span>
+        <span class="pay__item"><svg viewBox="0 0 24 24"><path d="M4 7l4-3v16l-4-3zM10 4l10 4-10 4zM10 12l10 4-10 4z" fill="currentColor" opacity=".9"/></svg>СБП</span>
+        <span class="pay__item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M8 8h8M12 8v9M7.5 11.5c0 1 2 1.6 4.5 1.6s4.5-.6 4.5-1.6" stroke="currentColor" fill="none" stroke-width="1.6"/></svg>USDT</span>
+        <span class="pay__item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M10 7v10M13 7v10M9 8h4.5a2 2 0 010 4H9h5a2 2 0 010 4H9" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>Crypto</span>
+      </div>
+      <small class="muted">© <span id="year">2026</span> LUMA. <span data-i18n="foot.rights">Все права защищены.</span></small>
+    </div>
+  </footer>
+
+  <!-- ===== QUICK VIEW MODAL ===== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog glass" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal__close" data-close aria-label="Close">✕</button>
+      <div class="modal__cover cover" id="mCover"></div>
+      <div class="modal__body">
+        <div class="modal__meta"><span class="badge" id="mStatus"></span><span class="muted" id="mGame"></span></div>
+        <h3 id="mTitle"></h3>
+        <div class="modal__rating" id="mRating"></div>
+        <p class="muted" id="mDesc"></p>
+        <h4 data-i18n="m.features">Возможности</h4>
+        <ul class="modal__features" id="mFeatures"></ul>
+        <h4 data-i18n="m.plans">Срок лицензии</h4>
+        <div class="plans" id="mPlans"></div>
+        <div class="modal__buy">
+          <div><small class="muted" data-i18n="m.total">Итого</small><b id="mPrice"></b></div>
+          <a href="#" class="btn btn--primary btn--lg btn--glow" data-i18n="m.buy">Купить</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
